@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FarTopia · Growtopia Private Server</title>
+<meta name="claude:search" content="Website lengkap FarTopia, server pribadi Growtopia, bergaya mirip RichTopia. Ada menu atas, tombol Discord dan WhatsApp, pilihan host untuk Android, iOS, dan PC, kartu layanan, event bulanan, dan panduan cara profit. Tampilan pixel bertema lava oranye.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Luckiest+Guy&family=Nunito:wght@600;800&display=swap">
+<style>
+:root{
+  --bg:#120a05; --bg2:#241206; --orange:#ff8a1f; --orange-d:#c85a00;
+  --white:#fff; --black:#000; --text:#fff3e6; --muted:#d9b99a; --border:#ff8a1f;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+  margin:0; min-height:100vh; color:var(--text);
+  font-family:"Nunito",system-ui,sans-serif; font-weight:600;
+  background:var(--bg);
+  display:flex; justify-content:center;
+}
+main{position:relative; z-index:1; width:100%; max-width:520px; padding:44px 20px 32px; text-align:center}
+.scene{position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none;
+  background:linear-gradient(180deg,rgba(18,10,5,.55),rgba(18,10,5,.35) 40%,rgba(18,10,5,.75)),
+  linear-gradient(180deg,#3d0e0a 0%,#a32c0e 38%,#ff8a1f 72%,#ffc760 100%)}
+.scene svg{position:absolute; height:auto; image-rendering:pixelated}
+.dragon{top:calc(10px + env(safe-area-inset-top,0px)); left:-14px; width:min(52vw,270px); opacity:.95; animation:drift 6s ease-in-out infinite alternate}
+.hand{bottom:0; left:-6px; width:min(26vw,130px)}
+.sword{bottom:-12px; right:6px; width:min(15vw,76px); transform:rotate(16deg)}
+@keyframes drift{to{transform:translate(8px,10px)}}
+.logo{display:flex; justify-content:center; align-items:center; gap:.015em; margin:32px auto 0; font-family:"Luckiest Guy","Lilita One","Arial Black",sans-serif; font-weight:400; font-size:clamp(40px,14.5vw,72px); line-height:1}
+.logo .ch{display:inline-block; color:#fff; -webkit-text-stroke:.16em #fbb912; paint-order:stroke fill; text-shadow:0 .035em 0 #eaa200, 0 .07em 0 #d68d00, 0 .105em 0 #bd7500, 0 .17em .1em rgba(0,0,0,.55); transform:translateY(var(--y)) rotate(var(--r)); animation:bob 2.8s ease-in-out infinite; animation-delay:calc(var(--i)*.12s)}
+.logo .ch:nth-of-type(n+4){-webkit-text-stroke-color:#ff8a1f; text-shadow:0 .035em 0 #e0700a, 0 .07em 0 #c25a00, 0 .105em 0 #9c4500, 0 .17em .1em rgba(0,0,0,.55)}
+.logo .sp{display:block; flex:none; width:.34em; height:.34em; background:#ffe27a; clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%); filter:drop-shadow(0 0 6px #ff8a1f); margin:0 .14em}
+.logo .sp:first-child{align-self:flex-start; margin-top:.1em}
+.logo .sp:last-child{align-self:flex-end; margin-bottom:.1em; width:.26em; height:.26em}
+@keyframes bob{50%{transform:translateY(calc(var(--y) - .05em)) rotate(var(--r))}}
+@media (prefers-reduced-motion:reduce){.logo .ch{animation:none}}
+.sub{
+  display:inline-block; position:relative; z-index:2; margin:-8px 0 0; padding:5px 26px 7px; transform:rotate(-2deg);
+  font-family:"Lilita One",sans-serif; font-size:22px; letter-spacing:.06em; color:var(--white);
+  background:linear-gradient(#ff9f2e,#e06a00); border:3px solid #000; border-radius:4px;
+  text-shadow:0 2px 0 #000; box-shadow:0 4px 0 #000;
+}
+.tag{margin:64px 0 12px; font-size:15px; color:var(--muted); letter-spacing:.14em}
+.btn{
+  display:flex; align-items:center; text-decoration:none; color:var(--white);
+  background:linear-gradient(160deg,#2a1204,#0d0603);
+  border:3px solid #000; border-radius:12px;
+  box-shadow:0 4px 0 #c96f00, 0 0 0 2px var(--orange), 0 10px 18px rgba(0,0,0,.55);
+  transition:transform .12s, filter .12s;
+}
+.btn:hover,.btn:focus-visible{filter:brightness(1.2); transform:translateY(-2px); outline:none}
+.btn:focus-visible{outline:3px solid var(--white); outline-offset:3px}
+.btn:active{transform:translateY(2px) scale(.98)}
+.discord{justify-content:space-between; gap:10px; padding:8px 14px; text-align:left; max-width:290px; margin:0 auto; background:linear-gradient(160deg,#ffa52e,#d95f00)}
+.discord strong{display:block; font-size:16px; font-weight:800; text-align:center; text-shadow:0 2px 0 #000}
+.discord span.d{display:block; font-size:11px; color:#fff; text-align:center; text-shadow:0 1px 0 #000}
+.discord .mid{flex:1}
+.discord svg{width:22px; height:22px; flex:none; fill:#fff}
+.discord .go{font-size:22px; color:#fff; flex:none}
+.hd{display:flex; align-items:center; gap:10px; max-width:290px; margin:18px auto 10px; font-family:"Lilita One",sans-serif; font-size:15px; letter-spacing:.08em; color:#fff; text-shadow:0 2px 0 #000}
+.hd::before,.hd::after{content:""; flex:1; height:6px; border-top:2px solid #000; border-bottom:2px solid #000; background:var(--orange)}
+.grid{display:grid; grid-template-columns:repeat(3,1fr); gap:9px; margin:0 auto; max-width:290px}
+.cell{flex-direction:column; justify-content:center; min-height:66px; padding:6px 2px; gap:4px; font-weight:800; font-size:10.5px; line-height:1.1; border-radius:10px; border-width:2px; box-shadow:0 3px 0 #c96f00, 0 0 0 2px var(--orange), 0 8px 14px rgba(0,0,0,.5)}
+.cell svg{width:24px; height:24px; padding:4px; border-radius:7px; background:linear-gradient(#ffc13a,#e06a00); border:2px solid #000; stroke:#1a0c06; fill:none; stroke-width:2.8; stroke-linecap:round; stroke-linejoin:round}
+.foot{margin-top:22px; font-size:11px; color:#ffe2bd; letter-spacing:.2em; text-shadow:0 1px 0 #000}
+.scene::after{content:""; position:absolute; inset:0;
+  background-image:radial-gradient(3px 3px at 12% 90%,#ffd23a,transparent),radial-gradient(2px 2px at 34% 75%,#ff8a1f,transparent),radial-gradient(3px 3px at 58% 95%,#ffd23a,transparent),radial-gradient(2px 2px at 78% 80%,#ff8a1f,transparent),radial-gradient(3px 3px at 92% 92%,#ffd23a,transparent);
+  background-size:100% 70%; background-repeat:repeat-y; animation:rise 9s linear infinite}
+@keyframes rise{to{background-position:0 -70vh}}
+@media (prefers-reduced-motion:reduce){.scene::after{animation:none}}
+.guide{margin-top:16px; padding:22px 14px 18px; background:rgba(18,10,5,.84); border:3px solid #000; border-radius:16px; box-shadow:0 5px 0 #c96f00, 0 0 0 2px var(--orange), 0 14px 24px rgba(0,0,0,.55)}
+.eyebrow{display:flex; align-items:center; justify-content:center; gap:10px; font-family:"Lilita One",sans-serif; font-size:13px; letter-spacing:.12em; color:var(--orange)}
+.eyebrow::before{content:""; width:22px; height:4px; border-radius:2px; background:var(--orange)}
+.guide h2{margin:8px 0 8px; font-family:"Lilita One",sans-serif; font-weight:400; font-size:clamp(24px,7.4vw,34px); line-height:1.1; color:#fff; text-shadow:0 3px 0 #000}
+.guide .lead{margin:0 auto 14px; max-width:34ch; font-size:13.5px; line-height:1.5; color:var(--muted)}
+.steps{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.step{display:grid; grid-template-columns:28px 1fr; column-gap:8px; align-items:start; text-align:left; padding:8px; background:rgba(255,138,31,.09); border:2px solid rgba(255,138,31,.65); border-radius:10px}
+.coin{grid-row:1 / span 2; width:28px; height:28px; display:grid; place-items:center; border-radius:50%; font-family:"Lilita One",sans-serif; font-size:14px; color:#4a2406; background:radial-gradient(circle at 35% 30%,#ffe67a,#ffb810 70%); border:2px solid #6b3a0e; box-shadow:0 2px 0 #6b3a0e}
+.step h3{margin:0 0 2px; font-family:"Lilita One",sans-serif; font-weight:400; font-size:13px; line-height:1.15; color:#ffd23a; text-shadow:0 1px 0 #000}
+.step p{margin:0; font-size:11px; line-height:1.35; color:var(--text)}
+.guide .hd,.guide .grid{max-width:none}
+.guide .hd{margin:0 0 10px}
+.step b{color:#ffb21f}
+.guide.flat{margin-top:26px; padding:0; background:none; border:0; box-shadow:none}
+.flat .lead{color:#fff3e6; text-shadow:0 1px 2px #000,0 0 8px rgba(0,0,0,.7)}
+.flat .step{background:rgba(18,10,5,.84); box-shadow:0 3px 0 rgba(0,0,0,.5)}
+.foot b{color:var(--orange)}
+.note{margin-top:10px; font-size:12px; color:#9c7d62; letter-spacing:0}
+@media (prefers-reduced-motion:reduce){.dragon{animation:none}}
+@media (prefers-color-scheme: dark){:root{color-scheme:dark}}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+/* responsive: HP / tablet / laptop / PC */
+.discord.wa{margin:12px 0 0; background:linear-gradient(160deg,#2fe074,#0f8f46)}
+main{max-width:560px; padding:48px 18px 40px}
+.logo{font-size:clamp(42px,15.2vw,76px)}
+.sub{font-size:clamp(22px,6vw,30px); padding:6px 30px 8px}
+.tag{font-size:clamp(15px,4vw,19px); margin:70px 0 16px}
+.discord,.grid,.hd{max-width:none}
+.discord{padding:13px 18px; gap:14px}
+.discord strong{font-size:clamp(19px,5vw,26px)}
+.discord span.d{font-size:clamp(12.5px,3.4vw,16px)}
+.discord svg{width:30px; height:30px}
+.discord .go{font-size:30px}
+.guide{margin-top:20px; padding:20px 16px}
+.hd{font-size:clamp(16px,4.4vw,21px); margin:0 0 14px}
+.grid{gap:12px}
+.cell{min-height:clamp(88px,26vw,128px); gap:8px; padding:10px 4px; font-size:clamp(12px,3.4vw,16px); border-radius:12px; border-width:3px}
+.cell svg{width:clamp(32px,9vw,44px); height:clamp(32px,9vw,44px); padding:clamp(5px,1.5vw,8px)}
+.eyebrow{font-size:clamp(13px,3.6vw,16px)}
+.guide h2{font-size:clamp(26px,8vw,42px); margin:10px 0}
+.guide .lead{font-size:clamp(14px,3.8vw,17px); max-width:40ch; margin-bottom:18px}
+.steps{gap:12px}
+.step{grid-template-columns:32px 1fr; column-gap:10px; padding:11px}
+.coin{width:32px; height:32px; font-size:16px}
+.step h3{font-size:clamp(14.5px,4vw,18px); margin-bottom:4px}
+.step p{font-size:clamp(12px,3.3vw,15px); line-height:1.45}
+.foot{font-size:clamp(11.5px,3vw,14px); margin-top:32px}
+.note{font-size:13px}
+@media (min-width:700px){
+  main{max-width:720px; padding-top:64px}
+  .logo{font-size:92px}
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .step{grid-template-columns:40px 1fr; padding:14px}
+  .coin{width:40px; height:40px; font-size:19px}
+  .cell{min-height:124px; font-size:16px}
+  .dragon{width:340px}.hand{width:160px}.sword{width:90px}
+}
+@media (min-width:1100px){
+  main{max-width:840px}
+  .logo{font-size:108px}
+  .sub{font-size:32px}
+  .tag{font-size:20px}
+  .cell{min-height:140px; font-size:17px}
+  .dragon{width:460px}.hand{width:220px}.sword{width:120px}
+}
+
+/* website */
+html{scroll-behavior:smooth}
+main{padding-top:92px}
+section[id],footer[id]{scroll-margin-top:76px}
+.top{position:fixed; top:0; left:0; right:0; z-index:20; padding-top:env(safe-area-inset-top,0px); background:rgba(18,10,5,.92); backdrop-filter:blur(8px); border-bottom:3px solid #000; box-shadow:0 3px 0 var(--orange)}
+.bar{max-width:1000px; margin:0 auto; height:54px; padding:0 16px; display:flex; align-items:center; justify-content:space-between; position:relative}
+.brand{font-family:"Luckiest Guy",sans-serif; font-size:26px; letter-spacing:2px; color:#fff; text-decoration:none; -webkit-text-stroke:.14em #ff8a1f; paint-order:stroke fill; text-shadow:0 .06em 0 #7a3a00}
+.burger{width:44px; height:40px; border:3px solid #000; border-radius:10px; background:var(--orange); box-shadow:0 3px 0 #7a3a00; display:grid; place-content:center; gap:4px; cursor:pointer}
+.burger i{display:block; width:20px; height:3px; background:#1a0c06; border-radius:2px}
+.burger:focus-visible{outline:3px solid #fff; outline-offset:2px}
+.nav{display:none; position:absolute; top:58px; left:12px; right:12px; flex-direction:column; padding:8px; background:rgba(18,10,5,.97); border:3px solid #000; border-radius:12px; box-shadow:0 0 0 2px var(--orange),0 12px 24px rgba(0,0,0,.6)}
+.nav.open{display:flex}
+.nav a{padding:12px 14px; color:#fff; font-weight:800; text-decoration:none; border-radius:8px; font-size:16px}
+.nav a:hover,.nav a:focus-visible{background:rgba(255,138,31,.2); outline:none}
+.stats{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; max-width:420px; margin:26px auto 0}
+.stats div{padding:9px 4px; background:rgba(18,10,5,.8); border:2px solid #000; border-radius:10px; box-shadow:0 3px 0 #c96f00,0 0 0 2px var(--orange)}
+.stats b{display:block; font-family:"Lilita One",sans-serif; font-weight:400; font-size:clamp(20px,5.5vw,26px); color:#ffd23a}
+.stats span{font-size:clamp(11px,3vw,13px); color:var(--muted)}
+.tag{margin-top:40px}
+.svcs{display:grid; grid-template-columns:repeat(2,1fr); gap:10px}
+.svc{display:flex; flex-direction:column; align-items:center; gap:3px; padding:14px 6px; text-decoration:none; color:#fff; background:rgba(255,138,31,.09); border:2px solid rgba(255,138,31,.65); border-radius:12px; transition:transform .12s,background .12s}
+.svc:hover,.svc:focus-visible{transform:translateY(-2px); background:rgba(255,138,31,.2); outline:none}
+.svc .em{font-size:30px; line-height:1}
+.svc b{font-family:"Lilita One",sans-serif; font-weight:400; font-size:clamp(15px,4vw,18px); color:#ffd23a}
+.svc small{font-size:11.5px; color:var(--muted)}
+.event{text-align:center}
+.cta{display:inline-flex; justify-content:center; padding:11px 24px; font-weight:800; font-size:16px; background:linear-gradient(160deg,#ffa52e,#d95f00); text-shadow:0 2px 0 #000}
+.ft{margin-top:36px; text-align:center}
+.ft .hd{max-width:420px; margin:0 auto 12px}
+.links{display:flex; justify-content:center; gap:10px; flex-wrap:wrap}
+.links a{padding:9px 22px; color:#fff; font-weight:800; text-decoration:none; background:rgba(18,10,5,.85); border:2px solid #000; border-radius:10px; box-shadow:0 3px 0 #c96f00,0 0 0 2px var(--orange)}
+.links a:hover,.links a:focus-visible{filter:brightness(1.25); outline:none}
+@media (min-width:700px){.svcs{grid-template-columns:repeat(3,1fr)} .svc{padding:20px 8px} .svc .em{font-size:38px}}
+@media (min-width:900px){
+  .burger{display:none}
+  .nav{display:flex; position:static; flex-direction:row; gap:2px; padding:0; background:none; border:0; box-shadow:none}
+  .nav a{font-size:15px; padding:8px 14px}
+  main{padding-top:104px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.svc{transition:none}}
+
+[hidden]{display:none !important}
+/* top up page */
+body.v-topup main{display:none}
+.pg{position:relative; z-index:1; width:100%; max-width:720px; padding:96px 18px 44px; text-align:left}
+.pg .back{display:inline-block; margin-bottom:16px; color:var(--orange); font-weight:800; text-decoration:none}
+.eyebrow.left{justify-content:flex-start}
+.pg h1{margin:8px 0 10px; font-family:"Lilita One",sans-serif; font-weight:400; font-size:clamp(40px,12vw,60px); line-height:1; color:#fff; text-shadow:0 4px 0 #000}
+.pg h2{margin:30px 0 12px; font-family:"Lilita One",sans-serif; font-weight:400; font-size:clamp(22px,6vw,28px); color:#ffd23a; text-shadow:0 2px 0 #000}
+.pl{margin:0; max-width:56ch; font-size:clamp(15px,4vw,17px); line-height:1.6; color:#fff3e6; text-shadow:0 1px 3px #000}
+.chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:16px}
+.chips span{padding:7px 14px; font-weight:800; font-size:14px; color:#fff; background:rgba(18,10,5,.85); border:2px solid var(--orange); border-radius:999px}
+.prods{display:grid; gap:12px}
+.prod{display:flex; align-items:center; gap:14px; padding:14px; text-decoration:none; color:#fff; background:rgba(18,10,5,.88); border:3px solid #000; border-radius:14px; box-shadow:0 4px 0 #c96f00,0 0 0 2px var(--orange),0 10px 18px rgba(0,0,0,.5); transition:transform .12s}
+.prod:hover,.prod:focus-visible{transform:translateY(-2px); outline:none}
+.prod:focus-visible{outline:3px solid #fff; outline-offset:3px}
+.pi{flex:none; width:76px; height:76px; display:grid; place-items:center; font-size:40px; border-radius:14px}
+.pt{display:flex; flex-direction:column; gap:3px}
+.pt b{font-family:"Lilita One",sans-serif; font-weight:400; font-size:22px}
+.pt span{font-size:14px; line-height:1.4; color:var(--muted)}
+.pt em{font-style:normal; font-weight:800; font-size:15px; color:#ffb21f}
+.how{margin:0; padding-left:22px; font-size:15px; line-height:1.7; color:#fff3e6; text-shadow:0 1px 3px #000}
+@media (min-width:700px){.prods{grid-template-columns:1fr 1fr} .pg{padding-top:112px}}
+@media (prefers-reduced-motion:reduce){.prod{transition:none}}
+
+/* price lists */
+.svcs .svc:last-child:nth-child(odd){grid-column:1/-1}
+@media (min-width:700px){.svcs .svc:last-child:nth-child(odd){grid-column:auto}}
+.plans{display:grid; gap:12px; margin-top:16px}
+.plan{padding:16px; background:rgba(18,10,5,.88); border:3px solid #000; border-radius:14px; box-shadow:0 4px 0 #c96f00,0 0 0 2px var(--orange),0 10px 18px rgba(0,0,0,.5)}
+.plan h3{margin:0; font-family:"Lilita One",sans-serif; font-weight:400; font-size:22px; color:#fff; text-shadow:0 2px 0 #000}
+.plan .pr{display:inline-block; margin:8px 0 12px; padding:4px 12px; font-weight:800; font-size:15px; color:#1a0c06; background:linear-gradient(#ffc13a,#e06a00); border:2px solid #000; border-radius:8px}
+.plan .lb{margin-bottom:6px; font-size:12px; font-weight:800; letter-spacing:.1em; color:var(--muted); text-transform:uppercase}
+.cmds{display:flex; flex-wrap:wrap; gap:6px}
+.cmds code{padding:4px 8px; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:13px; color:#ffd9a8; background:#0d0603; border:1px solid rgba(255,138,31,.6); border-radius:6px}
+.plan ul{margin:0; padding-left:20px; font-size:15px; line-height:1.6; color:var(--text)}
+.plan .cta{margin-top:14px; width:100%; font-size:15px; padding:9px 16px; color:#fff}
+@media (min-width:700px){.plans{grid-template-columns:1fr 1fr}}
+
+/* order form */
+.price-box{padding:11px 13px; font-weight:800; color:#ffb21f; background:#0d0603; border:2px dashed var(--orange); border-radius:10px}
+.cp{margin:10px 0 0; font-size:15px; line-height:1.55; color:var(--text)}
+.cp b{color:#ffb21f}
+.ord label{display:block; margin:14px 0 6px; font-size:13px; font-weight:800; letter-spacing:.04em; color:var(--muted)}
+.ord label:first-child{margin-top:0}
+.ord input,.ord select,.ord textarea{width:100%; padding:12px 13px; font:inherit; font-size:16px; color:#fff; background:#0d0603; border:2px solid var(--orange); border-radius:10px}
+.ord textarea{resize:vertical}
+.ord input:focus,.ord select:focus,.ord textarea:focus{outline:3px solid #fff; outline-offset:2px}
+.ord .cta{margin-top:14px; width:100%; cursor:pointer}
+.oerr{margin:10px 0 0; min-height:1.2em; font-weight:800; font-size:14px; color:#ff7a6b}
+</style>
+</head>
+<body>
+<div class="scene" aria-hidden="true"><svg class="dragon" viewBox="0 0 33 17" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="0" width="2" height="1" fill="#ffd23a"/><rect x="0" y="1" width="2" height="1" fill="#ffd23a"/><rect x="2" y="1" width="1" height="1" fill="#ff8a1f"/><rect x="3" y="1" width="1" height="1" fill="#ffd23a"/><rect x="1" y="2" width="1" height="1" fill="#ffd23a"/><rect x="2" y="2" width="2" height="1" fill="#ff8a1f"/><rect x="4" y="2" width="2" height="1" fill="#c4290f"/><rect x="0" y="3" width="2" height="1" fill="#ffd23a"/><rect x="2" y="3" width="2" height="1" fill="#ff8a1f"/><rect x="4" y="3" width="1" height="1" fill="#c4290f"/><rect x="5" y="3" width="1" height="1" fill="#ff8a1f"/><rect x="6" y="3" width="2" height="1" fill="#1a0c06"/><rect x="1" y="4" width="1" height="1" fill="#ffd23a"/><rect x="2" y="4" width="2" height="1" fill="#ff8a1f"/><rect x="4" y="4" width="2" height="1" fill="#c4290f"/><rect x="6" y="4" width="2" height="1" fill="#5a5a4e"/><rect x="8" y="4" width="2" height="1" fill="#1a0c06"/><rect x="2" y="5" width="2" height="1" fill="#ff8a1f"/><rect x="4" y="5" width="1" height="1" fill="#c4290f"/><rect x="5" y="5" width="2" height="1" fill="#5a5a4e"/><rect x="7" y="5" width="1" height="1" fill="#34342c"/><rect x="8" y="5" width="2" height="1" fill="#5a5a4e"/><rect x="10" y="5" width="3" height="1" fill="#1a0c06"/><rect x="3" y="6" width="1" height="1" fill="#ff8a1f"/><rect x="4" y="6" width="2" height="1" fill="#c4290f"/><rect x="6" y="6" width="3" height="1" fill="#5a5a4e"/><rect x="9" y="6" width="1" height="1" fill="#34342c"/><rect x="10" y="6" width="3" height="1" fill="#5a5a4e"/><rect x="13" y="6" width="2" height="1" fill="#1a0c06"/><rect x="4" y="7" width="1" height="1" fill="#1a0c06"/><rect x="5" y="7" width="3" height="1" fill="#5a5a4e"/><rect x="8" y="7" width="1" height="1" fill="#c4290f"/><rect x="9" y="7" width="6" height="1" fill="#5a5a4e"/><rect x="15" y="7" width="2" height="1" fill="#1a0c06"/><rect x="5" y="8" width="1" height="1" fill="#1a0c06"/><rect x="6" y="8" width="12" height="1" fill="#5a5a4e"/><rect x="18" y="8" width="2" height="1" fill="#1a0c06"/><rect x="6" y="9" width="1" height="1" fill="#1a0c06"/><rect x="7" y="9" width="1" height="1" fill="#34342c"/><rect x="8" y="9" width="4" height="1" fill="#5a5a4e"/><rect x="12" y="9" width="1" height="1" fill="#c4290f"/><rect x="13" y="9" width="7" height="1" fill="#5a5a4e"/><rect x="20" y="9" width="3" height="1" fill="#1a0c06"/><rect x="7" y="10" width="2" height="1" fill="#1a0c06"/><rect x="9" y="10" width="14" height="1" fill="#5a5a4e"/><rect x="23" y="10" width="2" height="1" fill="#1a0c06"/><rect x="9" y="11" width="2" height="1" fill="#1a0c06"/><rect x="11" y="11" width="10" height="1" fill="#5a5a4e"/><rect x="21" y="11" width="1" height="1" fill="#ff8a1f"/><rect x="22" y="11" width="3" height="1" fill="#5a5a4e"/><rect x="25" y="11" width="2" height="1" fill="#1a0c06"/><rect x="11" y="12" width="2" height="1" fill="#1a0c06"/><rect x="13" y="12" width="14" height="1" fill="#5a5a4e"/><rect x="27" y="12" width="3" height="1" fill="#1a0c06"/><rect x="13" y="13" width="3" height="1" fill="#1a0c06"/><rect x="16" y="13" width="14" height="1" fill="#5a5a4e"/><rect x="30" y="13" width="2" height="1" fill="#1a0c06"/><rect x="15" y="14" width="3" height="1" fill="#1a0c06"/><rect x="18" y="14" width="6" height="1" fill="#5a5a4e"/><rect x="24" y="14" width="2" height="1" fill="#1a0c06"/><rect x="26" y="14" width="1" height="1" fill="#5a5a4e"/><rect x="27" y="14" width="1" height="1" fill="#fff4d6"/><rect x="28" y="14" width="1" height="1" fill="#5a5a4e"/><rect x="29" y="14" width="1" height="1" fill="#fff4d6"/><rect x="30" y="14" width="1" height="1" fill="#5a5a4e"/><rect x="31" y="14" width="1" height="1" fill="#1a0c06"/><rect x="17" y="15" width="10" height="1" fill="#1a0c06"/><rect x="27" y="15" width="1" height="1" fill="#fff4d6"/><rect x="28" y="15" width="1" height="1" fill="#1a0c06"/><rect x="29" y="15" width="1" height="1" fill="#fff4d6"/><rect x="30" y="15" width="1" height="1" fill="#1a0c06"/><rect x="31" y="15" width="1" height="1" fill="#fff4d6"/><rect x="32" y="15" width="1" height="1" fill="#1a0c06"/><rect x="27" y="16" width="1" height="1" fill="#1a0c06"/><rect x="28" y="16" width="1" height="1" fill="#fff4d6"/><rect x="29" y="16" width="1" height="1" fill="#1a0c06"/><rect x="30" y="16" width="1" height="1" fill="#fff4d6"/><rect x="31" y="16" width="1" height="1" fill="#1a0c06"/></svg><svg class="hand" viewBox="0 0 14 14" shape-rendering="crispEdges" aria-hidden="true"><rect x="6" y="0" width="3" height="1" fill="#8a4a14"/><rect x="4" y="1" width="2" height="1" fill="#8a4a14"/><rect x="6" y="1" width="3" height="1" fill="#cf8330"/><rect x="9" y="1" width="2" height="1" fill="#8a4a14"/><rect x="3" y="2" width="1" height="1" fill="#8a4a14"/><rect x="4" y="2" width="2" height="1" fill="#cf8330"/><rect x="6" y="2" width="3" height="1" fill="#8a4a14"/><rect x="9" y="2" width="2" height="1" fill="#cf8330"/><rect x="11" y="2" width="1" height="1" fill="#8a4a14"/><rect x="2" y="3" width="1" height="1" fill="#8a4a14"/><rect x="3" y="3" width="1" height="1" fill="#cf8330"/><rect x="4" y="3" width="1" height="1" fill="#8a4a14"/><rect x="10" y="3" width="1" height="1" fill="#8a4a14"/><rect x="11" y="3" width="1" height="1" fill="#cf8330"/><rect x="12" y="3" width="1" height="1" fill="#8a4a14"/><rect x="2" y="4" width="1" height="1" fill="#8a4a14"/><rect x="3" y="4" width="1" height="1" fill="#cf8330"/><rect x="4" y="4" width="1" height="1" fill="#8a4a14"/><rect x="11" y="4" width="2" height="1" fill="#8a4a14"/><rect x="2" y="5" width="1" height="1" fill="#8a4a14"/><rect x="3" y="5" width="1" height="1" fill="#cf8330"/><rect x="4" y="5" width="1" height="1" fill="#8a4a14"/><rect x="10" y="5" width="1" height="1" fill="#8a4a14"/><rect x="11" y="5" width="1" height="1" fill="#cf8330"/><rect x="12" y="5" width="1" height="1" fill="#8a4a14"/><rect x="3" y="6" width="1" height="1" fill="#8a4a14"/><rect x="4" y="6" width="2" height="1" fill="#cf8330"/><rect x="6" y="6" width="1" height="1" fill="#8a4a14"/><rect x="9" y="6" width="2" height="1" fill="#8a4a14"/><rect x="11" y="6" width="1" height="1" fill="#cf8330"/><rect x="12" y="6" width="1" height="1" fill="#8a4a14"/><rect x="3" y="7" width="2" height="1" fill="#8a4a14"/><rect x="5" y="7" width="2" height="1" fill="#cf8330"/><rect x="7" y="7" width="2" height="1" fill="#8a4a14"/><rect x="9" y="7" width="2" height="1" fill="#cf8330"/><rect x="11" y="7" width="2" height="1" fill="#8a4a14"/><rect x="4" y="8" width="2" height="1" fill="#8a4a14"/><rect x="6" y="8" width="5" height="1" fill="#cf8330"/><rect x="11" y="8" width="3" height="1" fill="#8a4a14"/><rect x="5" y="9" width="2" height="1" fill="#8a4a14"/><rect x="7" y="9" width="6" height="1" fill="#cf8330"/><rect x="13" y="9" width="1" height="1" fill="#8a4a14"/><rect x="5" y="10" width="2" height="1" fill="#8a4a14"/><rect x="7" y="10" width="5" height="1" fill="#cf8330"/><rect x="12" y="10" width="2" height="1" fill="#8a4a14"/><rect x="6" y="11" width="2" height="1" fill="#8a4a14"/><rect x="8" y="11" width="4" height="1" fill="#cf8330"/><rect x="12" y="11" width="1" height="1" fill="#8a4a14"/><rect x="6" y="12" width="2" height="1" fill="#8a4a14"/><rect x="8" y="12" width="4" height="1" fill="#cf8330"/><rect x="12" y="12" width="1" height="1" fill="#8a4a14"/><rect x="6" y="13" width="7" height="1" fill="#1a0c06"/></svg><svg class="sword" viewBox="0 0 7 17" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="0" width="1" height="1" fill="#ffd23a"/><rect x="1" y="1" width="1" height="1" fill="#ffd23a"/><rect x="2" y="1" width="1" height="1" fill="#ff8a1f"/><rect x="3" y="1" width="1" height="1" fill="#ffd23a"/><rect x="1" y="2" width="1" height="1" fill="#ff8a1f"/><rect x="2" y="2" width="1" height="1" fill="#c4290f"/><rect x="3" y="2" width="1" height="1" fill="#ff8a1f"/><rect x="4" y="2" width="1" height="1" fill="#34342c"/><rect x="1" y="3" width="1" height="1" fill="#c4290f"/><rect x="2" y="3" width="2" height="1" fill="#5a5a4e"/><rect x="4" y="3" width="1" height="1" fill="#34342c"/><rect x="1" y="4" width="1" height="1" fill="#5a5a4e"/><rect x="2" y="4" width="1" height="1" fill="#c4290f"/><rect x="3" y="4" width="1" height="1" fill="#5a5a4e"/><rect x="4" y="4" width="1" height="1" fill="#34342c"/><rect x="1" y="5" width="3" height="1" fill="#5a5a4e"/><rect x="4" y="5" width="1" height="1" fill="#34342c"/><rect x="1" y="6" width="1" height="1" fill="#5a5a4e"/><rect x="2" y="6" width="1" height="1" fill="#c4290f"/><rect x="3" y="6" width="1" height="1" fill="#5a5a4e"/><rect x="4" y="6" width="1" height="1" fill="#34342c"/><rect x="1" y="7" width="3" height="1" fill="#5a5a4e"/><rect x="4" y="7" width="1" height="1" fill="#34342c"/><rect x="1" y="8" width="3" height="1" fill="#5a5a4e"/><rect x="4" y="8" width="1" height="1" fill="#34342c"/><rect x="1" y="9" width="2" height="1" fill="#5a5a4e"/><rect x="3" y="9" width="1" height="1" fill="#c4290f"/><rect x="4" y="9" width="1" height="1" fill="#34342c"/><rect x="1" y="10" width="3" height="1" fill="#5a5a4e"/><rect x="4" y="10" width="1" height="1" fill="#34342c"/><rect x="1" y="11" width="3" height="1" fill="#5a5a4e"/><rect x="4" y="11" width="1" height="1" fill="#34342c"/><rect x="0" y="12" width="7" height="1" fill="#1a0c06"/><rect x="1" y="13" width="3" height="1" fill="#8a4a14"/><rect x="1" y="14" width="1" height="1" fill="#8a4a14"/><rect x="2" y="14" width="1" height="1" fill="#cf8330"/><rect x="3" y="14" width="1" height="1" fill="#8a4a14"/><rect x="1" y="15" width="3" height="1" fill="#8a4a14"/><rect x="1" y="16" width="1" height="1" fill="#8a4a14"/><rect x="2" y="16" width="1" height="1" fill="#1a0c06"/><rect x="3" y="16" width="1" height="1" fill="#8a4a14"/></svg></div>
+<span id="top"></span>
+<header class="top"><div class="bar"><a class="brand" href="#top" aria-label="FarTopia">FARTOPIA</a>
+<nav id="nav" class="nav" aria-label="Menu"><a href="#main">Cara Main</a><a href="#profit">Cara Profit</a><a href="#event">Event</a><a href="#layanan">Top Up</a><a href="#komunitas">Komunitas</a></nav>
+<button class="burger" id="bg" aria-expanded="false" aria-controls="nav" aria-label="Buka menu"><i></i><i></i><i></i></button></div></header>
+<section class="pg" id="topup-page" hidden aria-labelledby="tpt">
+  <a class="back" href="#top">← Kembali ke Beranda</a>
+  <div class="eyebrow left">QRIS Top Up</div>
+  <h1 id="tpt">Top Up</h1>
+  <p class="pl">Bayar pakai QRIS: DANA, OVO, GoPay, ShopeePay atau m-banking. Kirim screenshot bukti bayar ke admin, admin mengecek, lalu Coin, role atau item masuk ke GrowID kamu.</p>
+  <div class="chips"><span>DANA</span><span>OVO</span><span>GoPay</span><span>ShopeePay</span><span>m-banking</span></div>
+  <h2>Mau beli apa?</h2>
+  <div class="prods"><a class="prod" href="#topup-role"><span class="pi" style="background:#ece8ff" aria-hidden="true">👑</span><span class="pt"><b>Role</b><span>Moderator, Developer, Super Developer, Red Staff, PTHT</span><em>Mulai Rp 35.000</em></span></a><a class="prod" href="#topup-asset"><span class="pi" style="background:#ffe0d6" aria-hidden="true">🎮</span><span class="pt"><b>Assets Item</b><span>Misaka, Shadow, Yor, Rock Lee, Blood Mage, dan lainnya</span><em>Mulai Rp 49.999</em></span></a><a class="prod" href="#topup-title"><span class="pi" style="background:#fff0c2" aria-hidden="true">🏷️</span><span class="pt"><b>Title</b><span>Legend, Dr., dan Immortal Title</span><em>Mulai Rp 35.000</em></span></a><a class="prod" href="#topup-magplant"><span class="pi" style="background:#d9f7d6" aria-hidden="true">🌱</span><span class="pt"><b>Magplant</b><span>Magplant 100k, Legendary, dan Mythical</span><em>Mulai Rp 25.000</em></span></a><a class="prod" href="#topup-level"><span class="pi" style="background:#d6f7f5" aria-hidden="true">🧪</span><span class="pt"><b>Level</b><span>Naikkan level langsung ke GrowID kamu</span><em>Mulai Rp 25.000</em></span></a><a class="prod" href="#topup-custom"><span class="pi" style="background:#fff0c2" aria-hidden="true">✨</span><span class="pt"><b>Custom Item</b><span>Buat CItem buatanmu sendiri di server</span><em>Mulai Rp 70.000</em></span></a></div>
+  <h2>Cara bayar</h2>
+  <ol class="how"><li>Pilih kategori di atas, lihat daftar harganya, lalu tekan Beli.</li><li>Bayar lewat QRIS, lalu simpan screenshot bukti bayar.</li><li>Kirim bukti bayar dan GrowID kamu ke admin.</li><li>Admin mengecek, lalu pesananmu masuk ke GrowID.</li></ol>
+</section>
+<section class="pg" id="tp-role" hidden aria-label="Role Price List">
+  <a class="back" href="#topup">← Kembali ke Top Up</a>
+  <div class="eyebrow left">Role</div>
+  <h1>Role Price List</h1>
+  <div class="plans"><div class="plan"><h3>Moderator</h3><span class="pr">Rp 35.000 💸</span><div class="lb">Access Command</div><div class="cmds"><code>/invis</code><code>/info</code><code>/online</code><code>/g &lt;text&gt;</code></div><button class="btn cta buy" type="button" data-prod="Moderator" data-price="35000" data-cat="Role">Beli sekarang</button></div><div class="plan"><h3>Developer</h3><span class="pr">Rp 50.000 💸</span><div class="lb">Access Command</div><div class="cmds"><code>/ghost</code><code>/1hit</code><code>/mute</code><code>/unmute</code><code>/curse</code><code>/uncurse</code></div><button class="btn cta buy" type="button" data-prod="Developer" data-price="50000" data-cat="Role">Beli sekarang</button></div><div class="plan"><h3>Super Developer</h3><span class="pr">Rp 70.000 💸</span><div class="lb">Access Command</div><div class="cmds"><code>/freezzeall</code><code>/color</code><code>/p &lt;id&gt;</code><code>/e &lt;id&gt;</code><code>/trollnick</code><code>/vernick</code><code>/entereffect</code><code>/killall</code></div><button class="btn cta buy" type="button" data-prod="Super Developer" data-price="70000" data-cat="Role">Beli sekarang</button></div><div class="plan"><h3>Red Staff</h3><span class="pr">Rp 120.000 💸</span><div class="lb">Access Command</div><div class="cmds"><code>/Changenick</code><code>/Fullinvis</code><code>/Logs</code><code>/Multiban</code><code>/Pban</code><code>/Renameuser</code><code>/Stsb</code><code>/Trashall</code><code>/Trashall2</code><code>/Warpto</code></div><button class="btn cta buy" type="button" data-prod="Red Staff" data-price="120000" data-cat="Role">Beli sekarang</button></div><div class="plan"><h3>PTHT</h3><span class="pr">Rp 50.000 💸</span><div class="lb">Access Command</div><div class="cmds"><code>/PTHT</code><code>/Boostworld</code></div><button class="btn cta buy" type="button" data-prod="PTHT" data-price="50000" data-cat="Role">Beli sekarang</button></div></div>
+</section>
+<section class="pg" id="tp-asset" hidden aria-label="Assets Game">
+  <a class="back" href="#topup">← Kembali ke Top Up</a>
+  <div class="eyebrow left">Assets Item</div>
+  <h1>Assets Game</h1>
+  <div class="plans"><div class="plan"><h3>(C) Misaka</h3><span class="pr">Rp 49.999 💸</span><ul><li>160x Gems</li><li>145x Exp</li><li>8 Far</li></ul><button class="btn cta buy" type="button" data-prod="(C) Misaka" data-price="49999" data-cat="Assets Item">Beli sekarang</button></div><div class="plan"><h3>(C) Shadow</h3><span class="pr">Rp 70.000 💸</span><ul><li>165x Gems</li><li>150x Exp</li><li>8 Far</li></ul><button class="btn cta buy" type="button" data-prod="(C) Shadow" data-price="70000" data-cat="Assets Item">Beli sekarang</button></div><div class="plan"><h3>(C) Yor</h3><span class="pr">Rp 99.000 💸</span><ul><li>170x Gems</li><li>155x Exp</li><li>8 Far</li></ul><button class="btn cta buy" type="button" data-prod="(C) Yor" data-price="99000" data-cat="Assets Item">Beli sekarang</button></div><div class="plan"><h3>(C) Rock Lee</h3><span class="pr">Rp 124.999 💸</span><ul><li>155x Gems</li><li>140x Exp</li><li>10 Far</li></ul><button class="btn cta buy" type="button" data-prod="(C) Rock Lee" data-price="124999" data-cat="Assets Item">Beli sekarang</button></div><div class="plan"><h3>(C) Blood Mage</h3><span class="pr">Rp 299.000 💸</span><ul><li>190x Gems</li><li>215x Exp</li><li>15 Far</li></ul><button class="btn cta buy" type="button" data-prod="(C) Blood Mage" data-price="299000" data-cat="Assets Item">Beli sekarang</button></div><div class="plan"><h3>Leonidas Scythe</h3><span class="pr">Rp 149.000 💸</span><ul><li>180x Gems</li><li>200x Exp</li><li>10 Far</li></ul><button class="btn cta buy" type="button" data-prod="Leonidas Scythe" data-price="149000" data-cat="Assets Item">Beli sekarang</button></div><div class="plan"><h3>The Serpent</h3><span class="pr">Rp 199.000 💸</span><ul><li>160x Gems</li><li>180x Exp</li><li>12 Far</li></ul><button class="btn cta buy" type="button" data-prod="The Serpent" data-price="199000" data-cat="Assets Item">Beli sekarang</button></div></div>
+</section>
+<section class="pg" id="tp-title" hidden aria-label="Title">
+  <a class="back" href="#topup">← Kembali ke Top Up</a>
+  <div class="eyebrow left">Title</div>
+  <h1>Title</h1>
+  <div class="plans"><div class="plan"><h3>Legend Title</h3><span class="pr">Rp 40.000 💸</span><button class="btn cta buy" type="button" data-prod="Legend Title" data-price="40000" data-cat="Title">Beli sekarang</button></div><div class="plan"><h3>Dr. Title</h3><span class="pr">Rp 35.000 💸</span><button class="btn cta buy" type="button" data-prod="Dr. Title" data-price="35000" data-cat="Title">Beli sekarang</button></div><div class="plan"><h3>Immortal Title</h3><span class="pr">Rp 35.000 💸</span><button class="btn cta buy" type="button" data-prod="Immortal Title" data-price="35000" data-cat="Title">Beli sekarang</button></div></div>
+</section>
+<section class="pg" id="tp-magplant" hidden aria-label="Magplant">
+  <a class="back" href="#topup">← Kembali ke Top Up</a>
+  <div class="eyebrow left">Magplant</div>
+  <h1>Magplant</h1>
+  <div class="plans"><div class="plan"><h3>Magplant 100k</h3><span class="pr">Rp 25.000 💸</span><button class="btn cta buy" type="button" data-prod="Magplant 100k" data-price="25000" data-cat="Magplant">Beli sekarang</button></div><div class="plan"><h3>Magplant Legendary</h3><span class="pr">Rp 35.000 💸</span><button class="btn cta buy" type="button" data-prod="Magplant Legendary" data-price="35000" data-cat="Magplant">Beli sekarang</button></div><div class="plan"><h3>Magplant Mythical</h3><span class="pr">Rp 50.000 💸</span><button class="btn cta buy" type="button" data-prod="Magplant Mythical" data-price="50000" data-cat="Magplant">Beli sekarang</button></div></div>
+</section>
+<section class="pg" id="tp-level" hidden aria-label="Level">
+  <a class="back" href="#topup">← Kembali ke Top Up</a>
+  <div class="eyebrow left">Level</div>
+  <h1>Level</h1>
+  <div class="plans"><div class="plan"><h3>125 Level</h3><span class="pr">Rp 25.000 💸</span><button class="btn cta buy" type="button" data-prod="125 Level" data-price="25000" data-cat="Level">Beli sekarang</button></div></div>
+</section>
+<section class="pg" id="tp-custom" hidden aria-label="Custom CItem">
+  <a class="back" href="#layanan">← Kembali ke Top Up</a>
+  <div class="eyebrow left">Assets</div>
+  <h1>Custom CItem</h1>
+  <div class="plan">
+    <h3>✨ What is a Custom CItem?</h3>
+    <p class="cp">Custom CItem allows you to <b>add your own custom-made item (CItem) to the server</b>.</p>
+    <p class="cp">Only you own and have access to the Custom CItem, or you can also choose to share your Custom CItem as a <b>special gift for all players</b>.</p>
+    <ul><li>🎨 <b>Your Choice</b> — The CItem design can be provided by <b>you or by our team</b>.</li></ul>
+    <span class="pr" style="margin-top:14px">Price: Rp 70.000 IDR 💸</span>
+  </div>
+  <button class="btn cta buy" type="button" style="margin-top:16px" data-prod="Custom CItem" data-price="70000" data-cat="Custom Item">Pesan Custom Item</button>
+</section>
+<section class="pg" id="tp-order" hidden aria-label="Form pesanan">
+  <a class="back" href="#layanan">← Kembali ke Top Up</a>
+  <div class="eyebrow left">Form Pesanan</div>
+  <h1>Buat Pesanan</h1>
+  <p class="pl" id="or-none">Pilih produk dulu di bagian Top Up, lalu tekan tombol Beli.</p>
+  <div class="plan ord" id="or-form" hidden>
+    <label>Produk</label><div class="price-box" id="or-prod"></div>
+    <label for="or-id">GrowID kamu *</label><input id="or-id" type="text" autocomplete="off" placeholder="contoh: NamaKamu">
+    <label for="or-kon">Kontak (username Discord atau nomor WA) *</label><input id="or-kon" type="text" autocomplete="off" placeholder="contoh: namakamu atau 08xxxxxxxxxx">
+    <label for="or-pay">Bayar lewat</label><select id="or-pay"><option>QRIS (DANA / OVO / GoPay / ShopeePay)</option><option>DANA</option><option>OVO</option><option>GoPay</option><option>ShopeePay</option><option>m-banking</option></select>
+    <div id="or-cust" hidden>
+      <label for="or-name">Nama item *</label><input id="or-name" type="text" autocomplete="off" placeholder="nama CItem yang kamu mau">
+      <label for="or-design">Desain dari</label><select id="or-design"><option>Saya sendiri</option><option>Tim FarTopia</option></select>
+      <label for="or-access">Siapa yang bisa pakai</label><select id="or-access"><option>Hanya saya</option><option>Hadiah untuk semua pemain</option></select>
+    </div>
+    <label for="or-note">Catatan (opsional)</label><textarea id="or-note" rows="3" placeholder="detail tambahan"></textarea>
+    <button class="btn cta" id="or-go" type="button">Buat Pesanan</button>
+    <p class="oerr" id="or-err" role="alert"></p>
+    <div id="or-out" hidden>
+      <label for="or-text">Teks pesanan: salin, lalu kirim ke admin lewat Discord</label>
+      <textarea id="or-text" rows="9" readonly></textarea>
+      <button class="btn cta" id="or-copy" type="button">Salin Pesanan</button>
+      <a class="btn cta" href="https://discord.gg/RDgFg437R" target="_blank" rel="noopener">Kirim ke Discord</a>
+      <p class="oerr" id="or-ok" style="color:#9be58f"></p>
+    </div>
+  </div>
+</section>
+<main>
+  <h1 class="logo" aria-label="FarTopia"><i class="sp" aria-hidden="true"></i><span class="ch" aria-hidden="true" style="--i:0;--r:-4deg;--y:.03em">F</span><span class="ch" aria-hidden="true" style="--i:1;--r:3deg;--y:-.03em">A</span><span class="ch" aria-hidden="true" style="--i:2;--r:-3deg;--y:.02em">R</span><span class="ch" aria-hidden="true" style="--i:3;--r:4deg;--y:-.02em">T</span><span class="ch" aria-hidden="true" style="--i:4;--r:-3deg;--y:.03em">O</span><span class="ch" aria-hidden="true" style="--i:5;--r:3deg;--y:-.03em">P</span><span class="ch" aria-hidden="true" style="--i:6;--r:-4deg;--y:.02em">I</span><span class="ch" aria-hidden="true" style="--i:7;--r:3deg;--y:-.02em">A</span><i class="sp" aria-hidden="true"></i></h1>
+  <div class="sub">★ Private Server ★</div>
+  <div class="stats"><div><b>6</b><span>cara profit</span></div><div><b>24/7</b><span>server aktif</span></div><div><b>Gratis</b><span>main bareng</span></div></div>
+  <p class="tag">Main · Terhubung · Seru bareng</p>
+
+  <a class="btn discord" href="https://discord.gg/RDgFg437R" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.2.5a18 18 0 0 0-4.4 0L10.6 3a19.8 19.8 0 0 0-4.9 1.4C2.6 9 1.8 13.5 2.200 17.900a19.900 19.900 0 0 0 6 3l1.300-2.100a13 13 0 0 1-2-.9l.5-.4a14.200 14.200 0 0 0 12 0l.5.400c-.6.400-1.300.700-2 .900l1.300 2.100a19.900 19.900 0 0 0 6-3c.5-5.100-.8-9.600-3.500-13.500ZM9 15.200c-1.200 0-2.100-1-2.100-2.300S7.800 10.600 9 10.600s2.100 1 2.100 2.300-.9 2.300-2.100 2.300Zm6 0c-1.200 0-2.100-1-2.100-2.300s.9-2.300 2.100-2.300 2.100 1 2.100 2.300-.9 2.300-2.100 2.300Z"/></svg>
+    <div class="mid"><strong>Join Discord</strong><span class="d">Jadi bagian dari komunitas kami!</span></div>
+    <span class="go" aria-hidden="true">›</span>
+  </a>
+
+  <a class="btn discord wa" href="https://chat.whatsapp.com/FpfNIqJ3RUQ6C1PIw7qItH" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.2.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4Z"/></svg>
+    <div class="mid"><strong>Join Grup WhatsApp</strong><span class="d">Info terbaru dan ngobrol bareng member</span></div>
+    <span class="go" aria-hidden="true">›</span>
+  </a>
+
+  <section class="guide" id="main" aria-label="Pilih host">
+  <div class="hd">Pilih Host</div>
+  <div class="grid">
+    <a class="btn cell" href="https://discord.gg/RDgFg437R" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
+      <span>Download<br>APK</span>
+    </a>
+    <a class="btn cell" href="https://discord.gg/RDgFg437R" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      <span>Link<br>Host</span>
+    </a>
+    <a class="btn cell" href="https://discord.gg/RDgFg437R" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3 5 14h6l-1 7 8-11h-6l1-7Z"/></svg>
+      <span>Link<br>Power Tunnel</span>
+    </a>
+    <a class="btn cell" href="https://discord.gg/RDgFg437R" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/></svg>
+      <span>Link<br>Surge / iOS</span>
+    </a>
+    <a class="btn cell" href="https://discord.gg/RDgFg437R" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 7 14 7-14"/></svg>
+      <span>Link<br>V - Host</span>
+    </a>
+    <a class="btn cell" href="https://discord.gg/RDgFg437R" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+      <span>Link<br>Windows / PC</span>
+    </a>
+  </div>
+  </section>
+
+  <section class="guide flat" id="profit" aria-labelledby="gt">
+    <div class="eyebrow">New Player Di Fartopia?</div>
+    <h2 id="gt">Mulai Profit dengan Langkah Berikut</h2>
+    <p class="lead">Profitan di bawah ini bisa kalian gunakan dan kembangkan untuk mendapatkan Lock di game ini:</p>
+    <div class="steps">
+      <div class="step"><div class="coin">1</div><h3>Bfg &amp; Farming</h3><p>Tanam, Panen, Break, Jualan</p></div>
+      <div class="step"><div class="coin">2</div><h3>Fishing And Sell</h3><p>Mancing, Dapet Ikan, Jual Ikan</p></div>
+      <div class="step"><div class="coin">3</div><h3>Event Hunter</h3><p>Ikut Event Bulanan, Dapet Hadiah Menarik, dan tukarkan di <b>/Exchange</b></p></div>
+      <div class="step"><div class="coin">4</div><h3>Job</h3><p>Menggunakan Jasa Job, kerjakan sesuai Job yang dipilih</p></div>
+      <div class="step"><div class="coin">5</div><h3>Geiger Hunter</h3><p>Pergi ke world khusus Geiger, berburu Crystal, jual Crystal di <b>/Exchange</b>, dapet Lock</p></div>
+      <div class="step"><div class="coin">6</div><h3>Ghost Hunter</h3><p>Pergi ke world khusus berburu hantu, lakukan Ghost Hunter, jual Ghost di <b>/Exchange</b>, dapet Lock</p></div>
+    </div>
+  </section>
+
+  <section class="guide event" id="event" aria-label="Event"><div class="eyebrow">Event Bulanan</div><h2>Ikut event, kumpulin hadiah</h2><p class="lead">Dapatkan hadiah menarik dari event tiap bulan, lalu tukarkan di <b>/Exchange</b>. Jadwal dan info lengkap diumumkan di Discord.</p><a class="btn cta" href="https://discord.gg/RDgFg437R" target="_blank" rel="noopener">Lihat info event</a></section>
+
+  <section class="guide" id="layanan" aria-label="Top Up"><div class="hd">Top Up</div><div class="svcs"><a class="svc" href="#topup-role"><span class="em" aria-hidden="true">👑</span><b>Role</b><small>Lihat harga</small></a><a class="svc" href="#topup-asset"><span class="em" aria-hidden="true">🎮</span><b>Assets Item</b><small>Lihat harga</small></a><a class="svc" href="#topup-title"><span class="em" aria-hidden="true">🏷️</span><b>Title</b><small>Lihat harga</small></a><a class="svc" href="#topup-magplant"><span class="em" aria-hidden="true">🌱</span><b>Magplant</b><small>Lihat harga</small></a><a class="svc" href="#topup-level"><span class="em" aria-hidden="true">🧪</span><b>Level</b><small>Lihat harga</small></a><a class="svc" href="#topup-custom"><span class="em" aria-hidden="true">✨</span><b>Custom Item</b><small>Pesan sekarang</small></a></div></section>
+
+  <footer class="ft" id="komunitas"><div class="hd">Komunitas</div><div class="links"><a href="https://discord.gg/RDgFg437R" target="_blank" rel="noopener">Discord</a><a href="https://chat.whatsapp.com/FpfNIqJ3RUQ6C1PIw7qItH" target="_blank" rel="noopener">WhatsApp</a></div><div class="foot"><b>★</b> FARTOPIA · GROWTOPIA PRIVATE SERVER <b>★</b></div><div class="note">Server pribadi penggemar, tidak berafiliasi dengan Ubisoft atau Growtopia.</div></footer>
+</main>
+<script>
+(function(){var b=document.getElementById('bg'),n=document.getElementById('nav');
+b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+n.addEventListener('click',function(e){if(e.target.tagName==='A'){n.classList.remove('open');b.setAttribute('aria-expanded',false)}});})();
+</script>
+<script>
+(function(){var M={'#topup':'topup-page','#topup-role':'tp-role','#topup-asset':'tp-asset','#topup-title':'tp-title','#topup-magplant':'tp-magplant','#topup-level':'tp-level','#topup-custom':'tp-custom','#order':'tp-order'};
+var P=Object.keys(M).map(function(k){return document.getElementById(M[k])});
+function r(){var id=M[location.hash],t=!!id;document.body.classList.toggle('v-topup',t);
+P.forEach(function(p){p.hidden=p.id!==id});
+if(t){window.scrollTo(0,0)}else{var h=location.hash.slice(1),e=h&&document.getElementById(h);if(e&&h!=='member')e.scrollIntoView()}}
+window.addEventListener('hashchange',r);r();})();
+</script>
+<script>
+(function(){var $=function(i){return document.getElementById(i)},cur=null;
+function rp(n){return 'Rp '+Number(n).toLocaleString('id-ID')}
+function fill(){var ok=!!cur;$('or-none').hidden=ok;$('or-form').hidden=!ok;if(!ok)return;
+$('or-prod').textContent=cur.n+' · '+rp(cur.p);$('or-cust').hidden=cur.c!=='Custom Item';$('or-out').hidden=true;$('or-err').textContent=''}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.buy');if(!b)return;
+cur={n:b.dataset.prod,p:+b.dataset.price,c:b.dataset.cat};fill();location.hash='#order'});
+$('or-go').addEventListener('click',function(){
+var id=$('or-id').value.trim(),kon=$('or-kon').value.trim(),nm=$('or-name').value.trim(),cu=cur&&cur.c==='Custom Item';
+if(!id||!kon||(cu&&!nm)){$('or-err').textContent='Lengkapi kolom yang bertanda *.';return}
+$('or-err').textContent='';
+var t=['[PESANAN FARTOPIA]','Produk: '+cur.n,'Kategori: '+cur.c,'Harga: '+rp(cur.p),'GrowID: '+id,'Bayar via: '+$('or-pay').value,'Kontak: '+kon];
+if(cu)t.push('Nama item: '+nm,'Desain dari: '+$('or-design').value,'Akses: '+$('or-access').value);
+t.push('Catatan: '+($('or-note').value.trim()||'-'));
+$('or-text').value=t.join('\n');$('or-out').hidden=false;$('or-ok').textContent=''});
+$('or-copy').addEventListener('click',function(){var el=$('or-text');el.focus();el.select();var ok=false;
+try{ok=document.execCommand('copy')}catch(e){}
+$('or-ok').textContent=ok?'Pesanan disalin. Tempel di Discord.':'Tekan lama teks di atas, lalu pilih Salin.'});
+fill();})();
+</script>
+</body>
+</html>
